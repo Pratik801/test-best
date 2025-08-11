@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aradhya — Practice Test</title>
+  <style>
+    :root{
+      --bg:#fff8f2;
+      --card:#ffffff;
+      --muted:#64748b;
+      --accent:#6d28d9;
+      --accent-2:#06b6d4;
+      --success:#16a34a;
+      --shadow: 0 8px 24px rgba(15,23,42,0.07);
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#fffaf0 0%, #f8fafc 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .wrap{width:100%;max-width:980px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:18px
+    }
+    .title{
+      line-height:1
+    }
+    h1{font-size:28px;margin:0;font-weight:700}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* Avatar */
+    .avatar{width:86px;height:86px;border-radius:18px;background:linear-gradient(180deg,#ffd6e0,#ffb6cc);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .avatar svg{width:86px;height:86px;display:block}
+
+    /* Floating animation */
+    @keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .avatar{animation:floatY 3.6s ease-in-out infinite}
+
+    main.card{
+      background:var(--card);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      overflow:hidden;
+    }
+
+    .meta{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+
+    .q{border-radius:10px;border:1px solid #eef2ff;padding:12px;margin-bottom:12px;background:linear-gradient(180deg,rgba(99,102,241,0.03),transparent)}
+    .q h3{margin:0;font-size:15px}
+    .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+    .choice{padding:10px;border-radius:8px;border:1px solid #eef2ff;background:#fff;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px}
+    .choice:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(99,102,241,0.07)}
+    .choice.selected{border-color:var(--accent);background:linear-gradient(90deg, rgba(99,102,241,0.06), rgba(6,182,212,0.03))}
+    .choice.locked.correct{border-color:var(--success);background:linear-gradient(90deg, rgba(16,185,129,0.06), rgba(99,102,241,0.03))}
+    .choice.locked.wrong{opacity:0.6}
+
+    .controls{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#4f46e5);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid #e6eef6;color:var(--muted)}
+    .btn:disabled{opacity:0.5;cursor:not-allowed}
+
+    .scoreBox{text-align:right}
+    .score{font-size:22px;font-weight:800}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer.note{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:640px){
+      .choices{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .scoreBox{text-align:left}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Aradhya's Practice Test</h1>
+        <p class="lead">Division & Estimation — objective mode • +1 for each correct answer, 0 for incorrect</p>
+      </div>
+
+      <div class="meta">
+        <div class="avatar" aria-hidden>
+          <!-- simple friendly girl avatar (pure SVG) -->
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="avatar">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd6e0"/>
+                <stop offset="1" stop-color="#ffb6cc"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="20" fill="url(#g1)" />
+            <g transform="translate(18,14)">
+              <circle cx="42" cy="36" r="20" fill="#fff7f9" stroke="#6b7280" stroke-width="1" />
+              <path d="M26 30 q16 -14 32 0" fill="#2b2b2b" opacity="0.9" />
+              <circle cx="32" cy="34" r="2.5" fill="#111" />
+              <circle cx="46" cy="34" r="2.5" fill="#111" />
+              <path d="M32 44 q6 6 12 0" stroke="#111" stroke-width="1.4" fill="none" stroke-linecap="round" />
+              <rect x="8" y="58" width="68" height="24" rx="10" fill="#7dd3fc" />
+              <text x="42" y="78" text-anchor="middle" font-size="9" fill="#063046" font-family="Inter, Arial">Aradhya</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="card" id="app">
+      <!-- Questions will be injected here by JS -->
+      <div id="questions"></div>
+
+      <div class="controls">
+        <div>
+          <button id="finishBtn" class="btn primary">Finish Test</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+        <div class="scoreBox">
+          <div class="small">Score</div>
+          <div class="score" id="score">0 / 10</div>
+        </div>
+      </div>
+
+      <footer class="note">Tip: Click an option to select it, then click <strong>Check</strong> to lock that question. Finish Test locks remaining questions and shows the final score. This is a static single-file app — ready to host on Vercel.</footer>
+    </main>
+  </div>
+
+  <script>
+    // Questions data (derived from the worksheet images)
+    const questionsData = [
+      { id:1, text: 'Rahul bought 306 candies to be distributed among his 17 friends. How many candies will each of them get?', answer: '18', choices: ['18','17','16','19'] },
+      { id:2, text: 'A toy manufacturer distributed 4068 toys in 9 different stores. How many toys did each store get?', answer: '452', choices: ['451','452','4520','4525'] },
+      { id:3, text: 'A shopkeeper sold 4380 notebooks in 12 months. How many notebooks did he sell in a month?', answer: '365', choices: ['360','365','370','375'] },
+      { id:4, text: 'Mrs Kumar bought 650 items to be packed in packets of 12 items each. How many full packets and how many leftover items?', answer: '54 packets, 2 leftover', choices: ['54 packets, 2 leftover','53 packets, 14 leftover','55 packets, 0 leftover','50 packets, 50 leftover'] },
+      { id:5, text: 'A librarian has 4520 books to arrange equally in 7 shelves. How many books per shelf and how many leftover?', answer: '645 per shelf, 5 leftover', choices: ['645 per shelf, 5 leftover','650 per shelf, 0 leftover','646 per shelf, 4 leftover','640 per shelf, 20 leftover'] },
+      { id:6, text: 'Radhika collected 2340 coins of 15 different countries equally. How many coins of each country?', answer: '156', choices: ['155','156','158','150'] },
+      { id:7, text: 'There are 16 people selling a total of 2850 tickets. If they sell the same number of tickets, then what is the number of tickets each sold and how many remain unsold?', answer: '178 each, 2 remain', choices: ['178 each, 2 remain','177 each, 18 remain','180 each, 30 remain','178 each, 0 remain'] },
+      { id:8, text: 'Divide: 228 ÷ 19 = ?', answer: '12', choices: ['12','11','13','10'] },
+      { id:9, text: 'Divide: 322 ÷ 14 = ?', answer: '23', choices: ['22','23','24','21'] },
+      { id:10, text: 'Estimate: 115 ÷ 27 by rounding to nearest 10s. (Round both numbers to nearest 10 first)', answer: '120 ÷ 30 = 4', choices: ['120 ÷ 30 = 4','110 ÷ 30 = 3','120 ÷ 20 = 6','100 ÷ 30 = 3'] }
+    ];
+
+    // state
+    let state = questionsData.map(q=>({ ...q, chosen:null, locked:false, correct:null }));
+    let score = 0;
+
+    const qContainer = document.getElementById('questions');
+    const scoreEl = document.getElementById('score');
+    const finishBtn = document.getElementById('finishBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function render(){
+      qContainer.innerHTML = '';
+
+      state.forEach((q, idx) =>{
+        const wrap = document.createElement('section');
+        wrap.className = 'q';
+
+        const h = document.createElement('h3');
+        h.innerHTML = `Q${q.id}. ${q.text}`;
+        wrap.appendChild(h);
+
+        const choices = document.createElement('div');
+        choices.className = 'choices';
+
+        // show choices in fixed order for fairness
+        q.choices.forEach(choice =>{
+          const btn = document.createElement('button');
+          btn.className = 'choice';
+          btn.type = 'button';
+          btn.innerText = choice;
+
+          if(q.chosen === choice) btn.classList.add('selected');
+          if(q.locked){
+            btn.disabled = true;
+            btn.classList.add('locked');
+            if(choice === q.answer) btn.classList.add('correct');
+            if(q.chosen && q.chosen !== q.answer && choice === q.chosen) btn.classList.add('wrong');
+          }
+
+          btn.addEventListener('click', ()=>{
+            if(q.locked) return;
+            q.chosen = choice;
+            render();
+          });
+
+          choices.appendChild(btn);
+        });
+
+        wrap.appendChild(choices);
+
+        // actions
+        const actions = document.createElement('div');
+        actions.style.marginTop = '10px';
+
+        const checkBtn = document.createElement('button');
+        checkBtn.className = 'btn primary';
+        checkBtn.innerText = 'Check';
+        checkBtn.disabled = q.locked || q.chosen === null;
+        checkBtn.addEventListener('click', ()=>{
+          if(q.locked) return;
+          q.locked = true;
+          if(q.chosen === q.answer){
+            q.correct = true;
+            score += 1; // +1 only for correct
+          } else {
+            q.correct = false;
+            // no penalty for incorrect
+          }
+          updateScore();
+          render();
+        });
+
+        actions.appendChild(checkBtn);
+
+        if(q.locked){
+          const ans = document.createElement('div');
+          ans.style.display='inline-block';ans.style.marginLeft='12px';ans.style.color='var(--muted)';ans.style.fontSize='13px';
+          ans.innerHTML = `Answer: <strong>${q.answer}</strong>`;
+          actions.appendChild(ans);
+        }
+
+        wrap.appendChild(actions);
+        qContainer.appendChild(wrap);
+      });
+
+      updateScore();
+    }
+
+    function updateScore(){
+      scoreEl.innerText = `${score} / ${state.length}`;
+    }
+
+    finishBtn.addEventListener('click', ()=>{
+      // lock remaining and count correct ones
+      state.forEach(q=>{
+        if(!q.locked){
+          q.locked = true;
+          if(q.chosen === q.answer){ q.correct = true; score +=1; }
+          else q.correct = false;
+        }
+      });
+      updateScore();
+      render();
+      // subtle celebration
+      finishBtn.innerText = 'Saved ✓';
+      setTimeout(()=> finishBtn.innerText = 'Finish Test', 1800);
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      state = questionsData.map(q=>({ ...q, chosen:null, locked:false, correct:null }));
+      score = 0;
+      updateScore();
+      render();
+    });
+
+    // initial render
+    render();
+  </script>
+</body>
+</html>
